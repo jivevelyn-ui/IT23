@@ -254,7 +254,7 @@ header {
 .section {
     max-width: 1200px;
     margin: auto;
-    padding: 90px 35px;
+    padding: 10px 10px;
 }
 
 .section-title {
