@@ -5,10 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Contact and location map of Evelyn Jive Castillo in Manolo Fortich, Bukidnon.">
+
     <title>Evelyn Jive Castillo | Contact</title>
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- LEAFLET CSS -->
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -19,81 +22,79 @@
 
 <header>
     <nav class="navbar">
-        <a href="index.html" class="logo">
-            <img src="images/logo.png" alt="EC Logo">
-        </a>
+
+        <a href="index.html" class="brand-name">Evelyn Jive G. Castillo</a>
 
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Me</a></li>
-            <li><a href="skills.html">Skills</a></li>
-            <li><a href="writings.html">Writings</a></li>
-            <li><a href="experience.html">Experience</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="education.html">Educational Profile</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
         </ul>
+
     </nav>
 </header>
 
 <main>
 
-<section class="section contact-section">
+    <section class="section contact-section">
 
-    <p class="eyebrow">LET'S CONNECT</p>
+        <p class="eyebrow">LET'S CONNECT</p>
 
-    <h2 class="section-title">
-        Let's <span>Connect.</span>
-    </h2>
+        <h2 class="section-title">
+            Let's <span>Connect.</span>
+        </h2>
 
-    <p class="contact-intro">
-        Have a project, collaboration, or opportunity in mind?
-        Feel free to reach out.
-    </p>
-
-    <div class="contact-details">
-
-        <div class="contact-item">
-            <h3>Email</h3>
-            <a href="mailto:evelynjivegcastillo@gmail.com">
-                evelynjivegcastillo@gmail.com
-            </a>
-        </div>
-
-        <div class="contact-item">
-            <h3>Phone</h3>
-            <a href="tel:+639151360754">
-                +63 915 136 0754
-            </a>
-        </div>
-
-        <div class="contact-item">
-            <h3>Location</h3>
-            <p>Manolo Fortich, Bukidnon, Philippines</p>
-        </div>
-
-        <div class="contact-item">
-            <h3>GitHub</h3>
-            <a href="https://github.com/jivevelyn-ui"
-               target="_blank"
-               rel="noopener noreferrer">
-                github.com/jivevelyn-ui
-            </a>
-        </div>
-
-    </div>
-
-    <div class="map-container">
-
-        <h3>My Location</h3>
-
-        <div id="contact-map"></div>
-
-        <p class="map-note">
-            Based in Manolo Fortich, Bukidnon, Philippines.
+        <p class="contact-intro">
+            Have a project, collaboration, or opportunity in mind?
+            Feel free to reach out.
         </p>
 
-    </div>
+        <div class="contact-details">
 
-</section>
+            <div class="contact-item">
+                <h3>Email</h3>
+                <a href="mailto:evelynjivegcastillo@gmail.com">
+                    evelynjivegcastillo@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-item">
+                <h3>Location</h3>
+                <p>Tankulan, Manolo Fortich, Bukidnon, Philippines</p>
+            </div>
+
+            <div class="contact-item">
+                <h3>GitHub</h3>
+                <a
+                    href="https://github.com/jivevelyn-ui"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    github.com/jivevelyn-ui
+                </a>
+            </div>
+
+        </div>
+
+        <div class="map-container">
+
+            <h3>My Location & Nearby Places</h3>
+
+            <p class="map-description">
+                Explore important establishments and landmarks
+                around Tankulan, Manolo Fortich, Bukidnon.
+            </p>
+
+            <div id="contact-map"></div>
+
+            <p class="map-note">
+                Map data © OpenStreetMap contributors.
+            </p>
+
+        </div>
+
+    </section>
 
 </main>
 
@@ -101,7 +102,10 @@
     <p>© 2026 Evelyn Jive Castillo. Designed with curiosity and creativity.</p>
 </footer>
 
+<!-- LEAFLET JAVASCRIPT -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- YOUR JAVASCRIPT -->
 <script src="script.js"></script>
 
 </body>
