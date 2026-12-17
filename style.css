@@ -1,810 +1,288 @@
 
-/* ========================================
-   1. GENERAL SETTINGS
-======================================== */
+/* ==========================================
+   14. PORTFOLIO PAGE
+   FULL DARK BACKGROUND
+========================================== */
 
-:root {
-    --background: #10172B;
-    --surface: #1D356D;
-    --accent: #C23E73;
-    --secondary: #86396E;
-    --purple: #52366F;
-    --text: #FFFFFF;
-    --muted: #C4C5D3;
-    --border: #52366F;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-html {
-    scroll-padding-top: 110px;
-}
+/* FULL PAGE BACKGROUND */
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
+    background-color: var(--background);
+    min-height: 100vh;
+}
+
+/* PORTFOLIO SECTION */
+
+.portfolio-section {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    padding: 75px max(35px, calc((100% - 1200px) / 2));
+
+    background-color: var(--background);
     color: var(--text);
-    line-height: 1.7;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+/* CATEGORY */
+
+.portfolio-category {
+    margin-top: 75px;
 }
 
-span {
-    color: var(--accent);
+.portfolio-category-title {
+    font-size: 28px;
+    margin-bottom: 35px;
+    color: var(--text);
+    font-weight: 800;
 }
 
 
-/* ========================================
-   2. NAVIGATION
-======================================== */
+/* ==========================================
+   PORTFOLIO TIMELINE
+========================================== */
 
-header {
+.portfolio-timeline {
     position: relative;
-    z-index: 100;
-    background: rgba(16, 23, 43, 0.97);
-    border-bottom: 2px solid var(--secondary);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    padding-left: 65px;
 }
 
-.navbar {
-    max-width: 1300px;
-    min-height: 95px;
-    margin: auto;
-    padding: 12px 35px;
+.portfolio-timeline::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 20px;
+    bottom: 20px;
+    width: 4px;
+
+    background: linear-gradient(
+        to bottom,
+        var(--accent),
+        var(--secondary),
+        var(--purple)
+    );
+}
+
+
+/* ==========================================
+   TIMELINE CARDS
+========================================== */
+
+.portfolio-timeline-item {
+    position: relative;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 25px;
+    gap: 35px;
+
+    width: 100%;
+    min-height: 220px;
+
+    padding: 30px 40px;
+    margin-bottom: 40px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+
+    transition: 0.3s ease;
 }
 
-.logo {
+.portfolio-timeline-item::before {
+    content: "";
+
+    position: absolute;
+    left: -65px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 17px;
+    height: 17px;
+
+    background: var(--accent);
+
+    border: 5px solid var(--background);
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 2px var(--accent);
+
+    z-index: 2;
+}
+
+.portfolio-timeline-item:hover {
+    transform: translateX(8px);
+    border-color: var(--accent);
+
+    box-shadow: 0 12px 30px rgba(194, 62, 115, 0.15);
+}
+
+
+/* ==========================================
+   ACTIVITY IMAGE
+========================================== */
+
+.portfolio-timeline-image {
+    width: 160px;
+    height: 130px;
+
+    min-width: 160px;
+    min-height: 130px;
+
     display: flex;
     align-items: center;
-    flex-shrink: 0;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: var(--background);
+
+    border-radius: 12px;
+    border: 1px solid var(--border);
 }
 
-.logo img {
-    width: 85px;
-    height: 85px;
-    object-fit: contain;
+.portfolio-timeline-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
     display: block;
 }
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    list-style: none;
-    gap: 30px;
-}
 
-.nav-links a {
-    color: var(--muted);
-    font-size: 17px;
-    font-weight: 600;
-    transition: color 0.3s ease;
-}
+/* ==========================================
+   ACTIVITY DESCRIPTION
+========================================== */
 
-.nav-links a:hover {
-    color: var(--accent);
-}
-
-
-/* ========================================
-   3. HOME / HERO SECTION
-======================================== */
-
-.hero {
-    max-width: 1300px;
-    min-height: 85vh;
-    margin: auto;
-    padding: 75px 35px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 45px;
-
-    background:
-        linear-gradient(
-            rgba(16, 23, 43, 0.82),
-            rgba(16, 23, 43, 0.90)
-        ),
-        url("images/home-background.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.hero-content {
+.portfolio-timeline-content {
     flex: 1;
-    min-width: 0;
-    max-width: 680px;
 }
 
-.eyebrow {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 18px;
-}
+.portfolio-year {
+    display: inline-block;
 
-.hero h1 {
-    font-size: clamp(42px, 4.5vw, 64px);
-    line-height: 1.15;
-    margin-bottom: 20px;
-}
-
-.hero h1 span,
-.section-title span {
     background: linear-gradient(
-        90deg,
-        var(--purple),
+        135deg,
         var(--secondary),
         var(--accent)
     );
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero h2 {
-    font-size: 19px;
-    line-height: 1.7;
-    color: var(--muted);
-    font-weight: normal;
-    margin-bottom: 22px;
-}
-
-.hero-description {
-    max-width: 570px;
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.9;
-    margin-bottom: 28px;
-}
-
-.hero-buttons {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-}
-
-
-/* HERO BUTTONS */
-
-.btn {
-    display: inline-block;
-    padding: 13px 24px;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: bold;
-    transition: 0.3s ease;
-}
-
-.primary-btn {
-    background: linear-gradient(
-        135deg,
-        var(--purple),
-        var(--accent)
-    );
     color: var(--text);
-}
 
-.primary-btn:hover {
-    background: var(--secondary);
-    transform: translateY(-3px);
-}
+    padding: 9px 17px;
+    border-radius: 6px;
 
-.secondary-btn {
-    border: 1px solid var(--border);
-    color: var(--text);
-}
-
-.secondary-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-3px);
-}
-
-
-/* HERO PHOTO COLLAGE */
-
-.hero-visual {
-    flex: 0 1 520px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.profile-placeholder {
-    width: 100%;
-    max-width: 520px;
-    height: 580px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.profile-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-
-/* ========================================
-   4. GENERAL SECTIONS
-======================================== */
-
-.section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 10px 10px;
-}
-
-.section-title {
-    font-size: 38px;
-    line-height: 1.3;
-    margin-bottom: 35px;
-}
-
-
-/* ========================================
-   5. ABOUT ME
-======================================== */
-
-.aboutme-layout {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    align-items: center;
-    gap: 50px;
-    margin-top: 40px;
-}
-
-.aboutme-image {
-    width: 100%;
-}
-
-.about-profile-image {
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 18px;
-    border: 2px solid var(--purple);
-    display: block;
-}
-
-.aboutme-content {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    color: var(--muted);
-    line-height: 1.9;
-    font-size: 16px;
-}
-
-
-/* ========================================
-   6. SKILLS
-======================================== */
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.skill-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 28px;
-    border-radius: 12px;
-    transition: 0.3s ease;
-}
-
-.skill-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-5px);
-}
-
-.skill-card h3 {
-    color: #F18BAF;
-    font-size: 20px;
-    margin-bottom: 18px;
-}
-
-.skill-card p {
-    color: var(--muted);
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 15px;
-}
-
-
-/* ========================================
-   7. FEATURED WRITINGS
-======================================== */
-
-.writing-intro {
-    max-width: 780px;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 35px;
-}
-
-.writings-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-}
-
-.writing-card {
-    background: linear-gradient(
-        145deg,
-        var(--surface),
-        var(--purple)
-    );
-
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-
-    display: flex;
-    flex-direction: column;
-
-    transition: 0.3s ease;
-}
-
-.writing-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 25px rgba(194, 62, 115, 0.15);
-}
-
-.writing-image {
-    width: 100%;
-    height: 260px;
-    object-fit: contain;
-    background: var(--background);
-    border-radius: 9px;
-    margin-bottom: 20px;
-}
-
-.writing-category {
-    color: #F18BAF;
     font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 15px;
 }
 
-.writing-card h3 {
-    font-size: 20px;
-    line-height: 1.5;
-    margin-bottom: 12px;
+.portfolio-timeline-content h3 {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
 }
 
-.writing-card p:not(.writing-category) {
-    color: var(--muted);
+.portfolio-timeline-content h4 {
     font-size: 15px;
-    line-height: 1.8;
-    margin-bottom: 22px;
-}
-
-.writing-card a {
     color: #F18BAF;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: auto;
-    transition: 0.3s ease;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
-.writing-card a:hover {
-    color: var(--text);
-}
-
-
-/* ========================================
-   8. EXPERIENCE CARDS
-======================================== */
-
-.experience-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 40px;
-}
-
-.experience-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 28px;
-    min-height: 180px;
-    transition: 0.3s ease;
-}
-
-.experience-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-}
-
-.experience-item h3 {
-    color: var(--text);
-    font-size: 21px;
-    line-height: 1.4;
-    margin-bottom: 15px;
-}
-
-.experience-item p {
-    color: var(--muted);
+.portfolio-timeline-content p {
     font-size: 15px;
-    line-height: 1.8;
-}
-
-
-/* EXPERIENCE PHOTO GALLERY */
-
-.experience-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    margin: 40px 0;
-}
-
-.experience-photo-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    overflow: hidden;
-    transition: 0.3s ease;
-}
-
-.experience-photo-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-}
-
-.experience-photo {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    display: block;
-}
-
-.experience-photo-info {
-    padding: 20px;
-}
-
-.experience-photo-info h3 {
-    color: var(--text);
-    margin-bottom: 8px;
-}
-
-.experience-photo-info p {
-    color: var(--muted);
     line-height: 1.7;
-    font-size: 14px;
-}
-
-
-/* ========================================
-   9. CONTACT SECTION
-======================================== */
-
-.contact-section {
-    text-align: center;
-}
-
-.contact-section .section-title {
+    color: var(--muted);
     margin-bottom: 15px;
 }
 
-.contact-section > p:not(.eyebrow) {
-    color: var(--muted);
-    margin-bottom: 25px;
-}
 
-.contact-intro {
-    color: var(--muted);
-    font-size: 18px;
-    margin: 20px 0 30px;
-}
+/* LINKS */
 
-.contact-details {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin: 30px 0;
-}
+.portfolio-timeline-content .read-more {
+    display: inline-block;
 
-.contact-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-}
-
-.contact-item h3 {
-    color: var(--text);
-    margin-bottom: 8px;
-}
-
-.contact-item p,
-.contact-item a {
-    color: var(--muted);
-    overflow-wrap: anywhere;
-}
-
-.contact-item a:hover {
     color: var(--accent);
-}
-
-.github-link {
-    margin-top: 20px;
-}
-
-.github-link a {
-    color: var(--accent);
-}
-
-.github-link a:hover {
-    text-decoration: underline;
-}
-
-
-/* CONTACT MAP */
-
-.map-container {
-    margin-top: 40px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    text-align: left;
-}
-
-.map-container h3 {
-    margin-bottom: 18px;
-    color: var(--text);
-}
-
-#contact-map {
-    width: 100%;
-    height: 350px;
-    border-radius: 12px;
-    z-index: 1;
-}
-
-.map-note {
-    color: var(--muted);
-    margin-top: 12px;
     font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.portfolio-timeline-content .read-more:hover {
+    color: #F18BAF;
+    transform: translateX(5px);
 }
 
 
-/* ========================================
-   10. FOOTER
-======================================== */
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
-footer {
-    text-align: center;
-    padding: 25px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-}
+@media screen and (max-width: 768px) {
 
-
-/* ========================================
-   11. TABLET RESPONSIVENESS
-======================================== */
-
-@media (max-width: 1000px) {
-
-    .navbar {
-        padding: 12px 25px;
+    .portfolio-section {
+        padding: 55px 22px;
     }
 
-    .nav-links {
-        gap: 18px;
+    .portfolio-timeline {
+        padding-left: 35px;
     }
 
-    .nav-links a {
-        font-size: 15px;
+    .portfolio-timeline::before {
+        left: 5px;
     }
 
-    .hero {
-        gap: 25px;
-        padding: 65px 25px;
-    }
-
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .profile-placeholder {
-        height: 460px;
-    }
-
-    .aboutme-layout {
-        grid-template-columns: 300px 1fr;
-        gap: 30px;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-
-/* ========================================
-   12. MOBILE RESPONSIVENESS
-======================================== */
-
-@media (max-width: 768px) {
-
-    .navbar {
+    .portfolio-timeline-item {
         flex-direction: column;
-        gap: 12px;
-        padding: 12px 18px;
+        align-items: flex-start;
+        padding: 25px;
+        gap: 20px;
     }
 
-    .logo img {
-        width: 70px;
-        height: 70px;
+    .portfolio-timeline-item::before {
+        left: -35px;
     }
 
-    .nav-links {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 20px;
+    .portfolio-timeline-image {
+        width: 100%;
+        height: 180px;
+        min-width: 100%;
+        min-height: 180px;
     }
 
-    .nav-links a {
+    .portfolio-timeline-content h3 {
+        font-size: 19px;
+    }
+
+    .portfolio-timeline-content h4,
+    .portfolio-timeline-content p {
         font-size: 14px;
     }
-
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 60px 22px;
-    }
-
-    .hero-content {
-        width: 100%;
-    }
-
-    .hero h1 {
-        font-size: clamp(38px, 9vw, 52px);
-    }
-
-    .hero h2 {
-        font-size: 16px;
-    }
-
-    .hero-description {
-        font-size: 15px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .hero-visual {
-        width: 100%;
-        flex: none;
-    }
-
-    .profile-placeholder {
-        max-width: 420px;
-        height: 430px;
-    }
-
-    .aboutme-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
-    .aboutme-image {
-        max-width: 320px;
-        margin: auto;
-    }
-
-    .about-profile-image {
-        height: 400px;
-    }
-
-    .skills-grid,
-    .writings-grid,
-    .experience-list {
-        grid-template-columns: 1fr;
-    }
-
-    .experience-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .section {
-        padding: 65px 22px;
-    }
-
-    .section-title {
-        font-size: 31px;
-    }
-
-    .writing-image {
-        height: 240px;
-    }
-
-    .contact-details {
-        grid-template-columns: 1fr;
-    }
-
-    #contact-map {
-        height: 300px;
-    }
 }
 
+@media screen and (max-width: 480px) {
 
-/* ========================================
-   13. SMALL MOBILE SCREENS
-======================================== */
-
-@media (max-width: 480px) {
-
-    .nav-links {
-        gap: 10px 14px;
+    .portfolio-section {
+        padding: 45px 16px;
     }
 
-    .nav-links a {
-        font-size: 13px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    .profile-placeholder {
-        height: 350px;
-    }
-
-    .experience-gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .experience-photo {
-        height: 280px;
-    }
-
-    .skill-card,
-    .experience-item,
-    .writing-card {
+    .portfolio-timeline-item {
         padding: 20px;
     }
 
-    .section-title {
-        font-size: 28px;
+    .portfolio-category-title {
+        font-size: 23px;
     }
+
 }

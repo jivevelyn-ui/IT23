@@ -1,19 +1,28 @@
-    // Portfolio website JavaScript
+// =====================================
+// CONTACT PAGE MAP
+// =====================================
 
-    // Display a welcome message in the browser console
-    console.log("Welcome to Evelyn's Portfolio!");
+const mapElement = document.getElementById("contact-map");
 
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        
-        link.addEventListener("click", function(event) {
-            const target = document.querySelector(this.getAttribute("href"));
+if (mapElement && typeof L !== "undefined") {
 
-            if (target) {
-                event.preventDefault();
-                target.scrollIntoView({
-                    behavior: "smooth"
-                });
-            }
-        });
-    });
+    const map = L.map("contact-map").setView(
+        [8.3678, 124.8663],
+        14
+    );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    L.marker([8.3678, 124.8663])
+        .addTo(map)
+        .bindPopup(
+            "<b>Manolo Fortich</b><br>Bukidnon, Philippines"
+        )
+        .openPopup();
+
+}
